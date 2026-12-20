@@ -3,12 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07101d">
+<meta name="theme-color" content="#0f2a44">
 <title>VoltSathi | AI Circuit Study Agent</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
@@ -17,126 +14,133 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 
 <style>
-:root{
-  --bg:#07101d;--surface:#0e1b2d;--line:rgba(166,190,220,.16);--text:#edf5ff;--muted:#91a5bf;
-  --mint:#42e0b5;--danger:#ff7c87;--gold:#f5c66b;--radius:20px;--shadow:0 24px 70px rgba(0,0,0,.28);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:var(--text);font-family:"DM Sans",Arial,sans-serif;
-  background:radial-gradient(900px 500px at 12% -10%,rgba(38,123,145,.20),transparent 60%),
-             radial-gradient(800px 500px at 100% 0%,rgba(63,101,183,.16),transparent 58%),var(--bg)}
-button,input,select{font:inherit}
-button{cursor:pointer}
-
-.topbar{height:68px;padding:0 clamp(16px,5vw,76px);display:flex;align-items:center;justify-content:space-between;
-  border-bottom:1px solid var(--line);background:rgba(7,16,29,.88);backdrop-filter:blur(18px);position:sticky;top:0;z-index:10}
-.brand{display:flex;align-items:center;gap:12px;font:700 22px "Space Grotesk",sans-serif}
-.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
-  background:linear-gradient(145deg,#55f0c3,#13a982);color:#06251e;font-size:22px}
-.brand span{color:var(--mint)}
-.topbar-right{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
-
-.shell{width:min(1120px,calc(100% - 32px));margin:0 auto}
-.hero{padding:44px 0 18px}
-.eyebrow{color:var(--mint);font-size:11px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase}
-.hero h1{font:700 clamp(30px,5vw,48px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-1.5px;margin:12px 0}
-.hero h1 em{font-style:normal;color:var(--mint)}
-.hero p{max-width:700px;color:var(--muted);line-height:1.7;margin:0}
-.principle{display:inline-block;margin-top:14px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;
-  color:var(--mint);background:rgba(66,224,181,.1);border:1px solid rgba(66,224,181,.25)}
-
-.panel{background:linear-gradient(155deg,rgba(19,36,58,.96),rgba(12,26,43,.96));border:1px solid var(--line);
-  border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:20px;min-width:0}
-.panel-header{margin-bottom:18px}
-.panel-header h2{font:600 20px "Space Grotesk",sans-serif;margin:0}
-.panel-header p{font-size:13px;color:var(--muted);margin:5px 0 0;line-height:1.5}
-
-label{display:block;font-size:13px;font-weight:600;color:#d8e5f5;margin:0 0 7px}
-input,select{width:100%;background:#091626;color:var(--text);border:1px solid #29415d;border-radius:12px;
-  padding:12px 13px;outline:none;margin:0 0 14px}
-input:focus,select:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(66,224,181,.10)}
-input::placeholder{color:#7187a2}
+:root{--navy:#0f2a44;--navy2:#163a5c;--ink:#17242f;--muted:#5b6b7a;--line:#d9e1e8;--bg:#f4f6f8;--card:#ffffff;--amber:#c47b12;--amber-bg:#fdf3e3;--green:#147a52;--green-bg:#e9f5ef;--red:#b3261e;--red-bg:#fbeae9;--radius:10px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.topbar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
+.topbar-inner{width:min(1080px,calc(100% - 32px));margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:.2px;color:#fff;text-decoration:none}
+.brand-mark{width:32px;height:32px;border:1.5px solid #f0b34a;border-radius:7px;display:grid;place-items:center;color:#f0b34a;font-size:17px}
+.brand span{color:#f0b34a}
+.nav{display:flex;gap:22px;font-size:14px}.nav a{color:#c9d8e6;text-decoration:none}.nav a:hover{color:#fff}
+.topbar-right{font-size:13px;color:#c9d8e6}
+.shell{width:min(1080px,calc(100% - 32px));margin:0 auto}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center;padding:44px 0 28px}
+.eyebrow{color:var(--amber);font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,4.4vw,44px);line-height:1.15;letter-spacing:-.5px;margin:10px 0 12px;color:var(--navy);font-weight:750}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p{color:var(--muted);margin:0;max-width:560px}
+.flow{display:flex;flex-wrap:wrap;gap:0;margin-top:20px;font-size:13px;font-weight:600;color:var(--navy)}
+.flow span{border:1px solid var(--line);background:#fff;padding:6px 12px}
+.flow span:first-child{border-radius:7px 0 0 7px}.flow span:last-child{border-radius:0 7px 7px 0}
+.flow span+span{border-left:0}
+.hero-figure{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 12px}
+.hero-figure figcaption{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-bottom:22px}
+.panel-header{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.step-num{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;margin-top:2px}
+.panel-header h2{font-size:20px;margin:0;color:var(--navy);letter-spacing:-.2px}
+.panel-header p{font-size:14px;color:var(--muted);margin:3px 0 0}
+label{display:block;font-size:13.5px;font-weight:600;color:var(--ink);margin:0 0 6px}
+input,select{width:100%;background:#fff;color:var(--ink);border:1px solid #b9c6d2;border-radius:7px;padding:10px 12px;outline:none;margin:0 0 14px}
+input:focus,select:focus{border-color:var(--navy2);box-shadow:0 0 0 3px rgba(22,58,92,.14)}
+input::placeholder{color:#8a99a8}
 .row{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:end}
-.row-ask{display:grid;grid-template-columns:1fr 150px;gap:12px}
-
-.primary-btn{border:0;border-radius:12px;padding:13px 19px;color:#05251d;font-weight:700;
-  background:linear-gradient(100deg,#52e8bf,#1fc49a);transition:transform .2s}
-.primary-btn:hover{transform:translateY(-1px)}
-.primary-btn:disabled{opacity:.55;cursor:wait;transform:none}
-.secondary-btn,.chip{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#142840;color:var(--text);font-weight:600}
-.chip{font-size:13px;padding:8px 12px;border-radius:999px;color:#b9cce1}
-.chip:hover{border-color:var(--mint);color:var(--mint)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px}
+.row-ask{display:grid;grid-template-columns:1fr 170px;gap:14px}
+.primary-btn{border:1px solid var(--navy);border-radius:7px;padding:11px 18px;background:var(--navy);color:#fff;font-weight:600}
+.primary-btn:hover{background:var(--navy2)}
+.primary-btn:disabled{opacity:.55;cursor:wait}
+.secondary-btn{border:1px solid var(--line);border-radius:7px;padding:7px 13px;background:#fff;color:var(--navy);font-weight:600;font-size:13.5px}
+.secondary-btn:hover{border-color:var(--navy2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:#fff;color:var(--navy);font-size:13.5px}
+.chip:hover{border-color:var(--amber);color:var(--amber)}
 .full{width:100%}
-
-.status{min-height:20px;margin:12px 0 0;color:var(--gold);font-size:13px;line-height:1.5}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.card{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(7,17,30,.5);min-width:0}
-.card h3{font:600 16px "Space Grotesk",sans-serif;margin:0 0 14px;color:var(--mint)}
-
-.calc-out{margin-top:14px;border-radius:12px;background:rgba(66,224,181,.07);border:1px solid rgba(66,224,181,.18);
-  padding:13px;font-size:13.5px;line-height:1.7;min-height:20px;display:none;overflow-wrap:anywhere}
+.status{min-height:20px;margin:12px 0 0;color:var(--amber);font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:#fbfcfd}
+.card h3{font-size:15.5px;margin:0 0 4px;color:var(--navy)}
+.card .formula{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--amber);margin:0 0 14px}
+.calc-out{margin-top:14px;border-radius:7px;background:var(--green-bg);border:1px solid #bfe0d0;padding:12px 14px;font-size:14px;line-height:1.7;display:none;overflow-wrap:anywhere}
 .calc-out.show{display:block}
-.calc-out.err{background:rgba(164,51,68,.14);border-color:rgba(255,124,135,.35);color:#ffc3c9}
-.calc-out .step{color:#b9cce1;font-family:ui-monospace,Consolas,monospace;font-size:13px}
-.calc-out .final{margin-top:8px;font:700 17px "Space Grotesk",sans-serif;color:var(--mint)}
-
-.answer-card{background:rgba(5,15,27,.55);border:1px solid var(--line);border-radius:16px;padding:20px;line-height:1.75;overflow-wrap:anywhere}
-.answer-card[dir="rtl"]{text-align:right;font-family:Arial,"Noto Naskh Arabic",sans-serif;line-height:2}
-.answer-card h1,.answer-card h2,.answer-card h3{color:#f3f8ff;line-height:1.4;margin:18px 0 8px}
+.calc-out.err{background:var(--red-bg);border-color:#efc4c1;color:var(--red)}
+.calc-out .step{color:#3d4c5a;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.calc-out .final{margin-top:6px;font-weight:750;font-size:17px;color:var(--green)}
+.answer-card{background:#fbfcfd;border:1px solid var(--line);border-radius:var(--radius);padding:20px;line-height:1.75;overflow-wrap:anywhere}
+.answer-card[dir="rtl"]{text-align:right;line-height:2}
+.answer-card h1,.answer-card h2,.answer-card h3{color:var(--navy);line-height:1.4;margin:18px 0 8px}
 .answer-card h1{font-size:21px}.answer-card h2{font-size:18px}.answer-card h3{font-size:16px}
-.answer-card p,.answer-card li{color:#d1deed}
 .answer-card ul,.answer-card ol{padding-inline-start:24px}
-.answer-card code{background:#1a3049;padding:2px 6px;border-radius:5px;color:#8ff0d3}
-.answer-card table{border-collapse:collapse;width:100%;font-size:13px}
+.answer-card code{background:#eef2f6;padding:2px 6px;border-radius:4px;font-size:.92em}
+.answer-card table{border-collapse:collapse;width:100%;font-size:13.5px}
 .answer-card th,.answer-card td{border:1px solid var(--line);padding:8px;text-align:start}
 .answer-card .katex-display{overflow-x:auto;overflow-y:hidden;padding:6px 0}
 .answer-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 10px}
-.answer-label{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--mint);font-weight:700}
-.notice{padding:13px 15px;border-radius:12px;background:rgba(245,198,107,.1);border:1px solid rgba(245,198,107,.3);color:#f7dca0;line-height:1.6;font-size:14px}
-
-.question{background:rgba(7,17,30,.55);border:1px solid var(--line);padding:18px;border-radius:16px;margin:12px 0}
-.question h3{font-size:15px;line-height:1.6;margin:0 0 8px}
-.option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;margin:8px 0;background:#142840;
-  border:1px solid transparent;border-radius:10px;cursor:pointer;font-size:14px;line-height:1.5}
-.option input{width:auto;margin:4px 0 0;accent-color:var(--mint)}
-.option.correct{border-color:#25c996;background:rgba(22,125,93,.19)}
-.option.wrong{border-color:var(--danger);background:rgba(164,51,68,.17)}
-.explanation{color:#b9cce1;margin-top:10px;line-height:1.65;font-size:13.5px}
-#quizResult{display:none;margin-top:18px;padding:18px;border-radius:15px;background:rgba(66,224,181,.08);border:1px solid rgba(66,224,181,.2)}
-#score{font:700 24px "Space Grotesk",sans-serif;color:var(--mint)}
+.answer-label{font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--amber);font-weight:700}
+.notice{padding:13px 15px;border-radius:7px;background:var(--amber-bg);border:1px solid #ecd3a8;color:#6e4a0c;line-height:1.6;font-size:14.5px}
+.question{border:1px solid var(--line);padding:18px;border-radius:var(--radius);margin:12px 0;background:#fbfcfd}
+.question h3{font-size:15.5px;line-height:1.6;margin:0 0 8px}
+.option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;margin:8px 0;background:#fff;border:1px solid var(--line);border-radius:7px;cursor:pointer;font-size:14.5px;line-height:1.5}
+.option:hover{border-color:#b9c6d2}
+.option input{width:auto;margin:4px 0 0;accent-color:var(--navy)}
+.option.correct{border-color:var(--green);background:var(--green-bg)}
+.option.wrong{border-color:var(--red);background:var(--red-bg)}
+.explanation{color:var(--muted);margin-top:10px;line-height:1.65;font-size:14px}
+#quizResult{display:none;margin-top:18px;padding:18px;border-radius:var(--radius);background:var(--green-bg);border:1px solid #bfe0d0}
+#score{font-weight:750;font-size:22px;color:var(--green)}
 #feedback{color:var(--muted);margin:6px 0 0}
 #quizArea{display:none}
-
-footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;color:#7086a2;font-size:12.5px;line-height:1.7}
+footer{background:var(--navy);color:#c9d8e6;margin-top:10px}
+.footer-inner{width:min(1080px,calc(100% - 32px));margin:0 auto;padding:26px 0;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:13.5px}
+footer b{color:#fff}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:30px}.nav{display:none}}
 @media(max-width:560px){.row-ask{grid-template-columns:1fr}.panel{padding:18px}}
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="brand"><div class="brand-mark">ϟ</div>Volt<span>Sathi</span></div>
-  <div class="topbar-right"><span class="dot"></span>AI Circuit Study Agent</div>
-</header>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="#"><span class="brand-mark">&#9889;</span>Volt<span style="margin-left:-10px">Sathi</span></a>
+  <nav class="nav"><a href="#askPanel">Ask</a><a href="#calcPanel">Calculators</a><a href="#quizPanel">Quiz</a></nav>
+  <div class="topbar-right">AI Circuit Study Agent</div>
+</div></header>
 
 <main class="shell">
 
   <section class="hero">
-    <div class="eyebrow">✦ Electrical Engineering Study Assistant</div>
-    <h1>AI explains.<br><em>Tools calculate.</em></h1>
-    <p>Ask in English or Urdu. The AI tutor explains the concept, and deterministic calculators produce every number with steps, so you never get a wrong AI answer.</p>
-    <span class="principle">Router → Tutor → Calculators → Quiz</span>
-  </section>
+<div>
+<div class="eyebrow">Electrical Engineering Study Assistant</div>
+<h1>AI explains.<br><em>Tools calculate.</em></h1>
+<p>Ask in English or Urdu. The AI tutor explains the concept, and deterministic calculators produce every number with steps &mdash; so you never get a confidently wrong AI answer.</p>
+<div class="flow"><span>Router</span><span>Tutor</span><span>Calculators</span><span>Quiz</span></div>
+</div>
+<figure class="hero-figure" aria-label="Voltage divider circuit diagram">
+<svg viewBox="0 0 300 190" width="100%" role="img">
+<line x1="40" y1="25" x2="40" y2="165" stroke="#0f2a44" stroke-width="2"/>
+<line x1="40" y1="25" x2="150" y2="25" stroke="#0f2a44" stroke-width="2"/>
+<line x1="40" y1="165" x2="150" y2="165" stroke="#0f2a44" stroke-width="2"/>
+<polyline points="150,25 150,45 138,55 162,65 138,75 162,85 150,95" fill="none" stroke="#c47b12" stroke-width="2.5"/>
+<polyline points="150,95 150,105 138,115 162,125 138,135 162,145 150,155 150,165" fill="none" stroke="#c47b12" stroke-width="2.5"/>
+<circle cx="150" cy="95" r="4" fill="#0f2a44"/>
+<line x1="150" y1="95" x2="245" y2="95" stroke="#0f2a44" stroke-width="2"/>
+<circle cx="250" cy="95" r="4" fill="#fff" stroke="#0f2a44" stroke-width="2"/>
+<text x="18" y="100" font-size="13" fill="#5b6b7a">Vin</text>
+<text x="172" y="72" font-size="13" fill="#17242f">R1 = 1 k&#937;</text>
+<text x="172" y="132" font-size="13" fill="#17242f">R2 = 2 k&#937;</text>
+<text x="228" y="82" font-size="13" font-weight="bold" fill="#147a52">Vout = 8 V</text>
+<text x="120" y="185" font-size="12" fill="#5b6b7a">Vin = 12 V</text>
+</svg>
+<figcaption>Worked example: a 12 V supply across 1 k&#937; and 2 k&#937; gives Vout = 8 V &mdash; computed by the calculator tool, not by AI.</figcaption>
+</figure>
+</section>
 
   <!-- 1. ASK VOLTSATHI -->
   <section class="panel" id="askPanel">
-    <div class="panel-header">
-      <h2>1 · Ask VoltSathi</h2>
+    <div class="panel-header"><div class="step-num">1</div><div>
+      <h2>Ask VoltSathi</h2>
       <p>The Router Agent reads your question and sends it to the Tutor, a Calculator or the Quiz.</p>
-    </div>
+    </div></div>
 
     <div class="chips">
       <button class="chip" type="button" data-q="What is a voltage divider?">What is a voltage divider?</button>
@@ -160,23 +164,23 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
           </select>
         </div>
       </div>
-      <button class="primary-btn full" id="askBtn" type="submit">Ask VoltSathi →</button>
+      <button class="primary-btn full" id="askBtn" type="submit">Ask VoltSathi</button>
     </form>
     <div id="askStatus" class="status" role="status"></div>
     <div id="askOut"></div>
   </section>
 
   <!-- 2. CALCULATORS -->
-  <section class="panel">
-    <div class="panel-header">
-      <h2>2 · Calculator tools</h2>
+  <section class="panel" id="calcPanel">
+    <div class="panel-header"><div class="step-num">2</div><div>
+      <h2>Calculator tools</h2>
       <p>Pure formulas, no AI. Every result shows its steps. These work even if the AI is down.</p>
-    </div>
+    </div></div>
 
     <div class="grid">
 
       <div class="card">
-        <h3>Ohm's Law + Power</h3>
+        <h3>Ohm's Law + Power</h3><p class="formula">V = I &times; R &nbsp;&middot;&nbsp; P = V &times; I</p>
         <label for="ohmV">Voltage V (volts)</label>
         <input id="ohmV" type="number" step="any" value="9" placeholder="leave blank to find">
         <label for="ohmI">Current I</label>
@@ -191,7 +195,7 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
       </div>
 
       <div class="card">
-        <h3>Voltage Divider</h3>
+        <h3>Voltage Divider</h3><p class="formula">Vout = Vin &times; R2 / (R1 + R2)</p>
         <label for="divVin">Input Vin (volts)</label>
         <input id="divVin" type="number" step="any" value="12">
         <label for="divR1">R1</label>
@@ -205,7 +209,7 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
       </div>
 
       <div class="card">
-        <h3>Series / Parallel Resistance</h3>
+        <h3>Series / Parallel Resistance</h3><p class="formula">Series: R = R1 + R2 &nbsp;&middot;&nbsp; Parallel: 1/R = 1/R1 + 1/R2</p>
         <label for="spList">Resistors (comma separated)</label>
         <input id="spList" type="text" value="6, 3" placeholder="e.g. 100, 220, 330">
         <label for="spU">Unit</label>
@@ -217,7 +221,7 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
       </div>
 
       <div class="card">
-        <h3>RC Time Constant</h3>
+        <h3>RC Time Constant</h3><p class="formula">&tau; = R &times; C</p>
         <label for="rcR">R</label>
         <div class="row"><input id="rcR" type="number" step="any" value="10">
           <select id="rcRu"><option value="1">Ω</option><option value="1000" selected>kΩ</option><option value="1000000">MΩ</option></select></div>
@@ -232,11 +236,11 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
   </section>
 
   <!-- 3. QUIZ -->
-  <section class="panel">
-    <div class="panel-header">
-      <h2>3 · Quiz Agent</h2>
+  <section class="panel" id="quizPanel">
+    <div class="panel-header"><div class="step-num">3</div><div>
+      <h2>Quiz Agent</h2>
       <p>Check your understanding with conceptual questions.</p>
-    </div>
+    </div></div>
     <form id="quizForm">
       <div class="row-ask">
         <div>
@@ -252,12 +256,12 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
           </select>
         </div>
       </div>
-      <button class="primary-btn full" id="generateBtn" type="submit">Generate Quiz →</button>
+      <button class="primary-btn full" id="generateBtn" type="submit">Generate Quiz</button>
     </form>
     <div id="quizStatus" class="status" role="status"></div>
 
     <div id="quizArea">
-      <h3 id="quizTitle" style="font:600 19px 'Space Grotesk',sans-serif;margin:18px 0 6px"></h3>
+      <h3 id="quizTitle" style="font-size:19px;color:var(--navy);margin:18px 0 6px"></h3>
       <div id="questions"></div>
       <button class="primary-btn" id="submitBtn" type="button">Submit answers</button>
       <div id="quizResult"><div id="score"></div><p id="feedback"></p></div>
@@ -266,10 +270,11 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;colo
 
 </main>
 
-<footer>
-  VoltSathi · PakAngels Cohort 12 Mid Hackathon<br>
-  Team: Mushahid Ullah · Muhammad Bilal Ahmad · Taha Naeem · Rubella Saqib
-</footer>
+<footer><div class="footer-inner">
+<div><b>VoltSathi</b> &mdash; AI Circuit Study Agent</div>
+<div>PakAngels Cohort 12 Mid Hackathon</div>
+<div>Team: Mushahid Ullah &middot; Muhammad Bilal Ahmad &middot; Taha Naeem &middot; Rubella Saqib</div>
+</div></footer>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -520,7 +525,7 @@ $("submitBtn").addEventListener("click", () => {
   const total = quizQuestions.length;
   $("score").textContent = `Your score: ${score} / ${total}`;
   $("feedback").textContent = score === total
-    ? "Excellent work! You got every answer right. 🎉"
+    ? "Excellent work! You got every answer right."
     : score >= total / 2
       ? "Good effort. Review the explanations and keep practising."
       : "Keep learning. Review the explanations and try another quiz.";

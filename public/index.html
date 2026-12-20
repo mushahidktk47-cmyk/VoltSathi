@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07101d">
+<title>VoltSathi | AI Circuit Study Agent</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+<style>
+:root{
+  --bg:#07101d;--surface:#0e1b2d;--line:rgba(166,190,220,.16);--text:#edf5ff;--muted:#91a5bf;
+  --mint:#42e0b5;--danger:#ff7c87;--gold:#f5c66b;--radius:20px;--shadow:0 24px 70px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--text);font-family:"DM Sans",Arial,sans-serif;
+  background:radial-gradient(900px 500px at 12% -10%,rgba(38,123,145,.20),transparent 60%),
+             radial-gradient(800px 500px at 100% 0%,rgba(63,101,183,.16),transparent 58%),var(--bg)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+
+.topbar{height:68px;padding:0 clamp(16px,5vw,76px);display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);background:rgba(7,16,29,.88);backdrop-filter:blur(18px);position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:12px;font:700 22px "Space Grotesk",sans-serif}
+.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#55f0c3,#13a982);color:#06251e;font-size:22px}
+.brand span{color:var(--mint)}
+.topbar-right{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+
+.shell{width:min(1120px,calc(100% - 32px));margin:0 auto}
+.hero{padding:44px 0 18px}
+.eyebrow{color:var(--mint);font-size:11px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase}
+.hero h1{font:700 clamp(30px,5vw,48px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-1.5px;margin:12px 0}
+.hero h1 em{font-style:normal;color:var(--mint)}
+.hero p{max-width:700px;color:var(--muted);line-height:1.7;margin:0}
+.principle{display:inline-block;margin-top:14px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;
+  color:var(--mint);background:rgba(66,224,181,.1);border:1px solid rgba(66,224,181,.25)}
+
+.panel{background:linear-gradient(155deg,rgba(19,36,58,.96),rgba(12,26,43,.96));border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:20px;min-width:0}
+.panel-header{margin-bottom:18px}
+.panel-header h2{font:600 20px "Space Grotesk",sans-serif;margin:0}
+.panel-header p{font-size:13px;color:var(--muted);margin:5px 0 0;line-height:1.5}
+
+label{display:block;font-size:13px;font-weight:600;color:#d8e5f5;margin:0 0 7px}
+input,select{width:100%;background:#091626;color:var(--text);border:1px solid #29415d;border-radius:12px;
+  padding:12px 13px;outline:none;margin:0 0 14px}
+input:focus,select:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(66,224,181,.10)}
+input::placeholder{color:#7187a2}
+.row{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:end}
+.row-ask{display:grid;grid-template-columns:1fr 150px;gap:12px}
+
+.primary-btn{border:0;border-radius:12px;padding:13px 19px;color:#05251d;font-weight:700;
+  background:linear-gradient(100deg,#52e8bf,#1fc49a);transition:transform .2s}
+.primary-btn:hover{transform:translateY(-1px)}
+.primary-btn:disabled{opacity:.55;cursor:wait;transform:none}
+.secondary-btn,.chip{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#142840;color:var(--text);font-weight:600}
+.chip{font-size:13px;padding:8px 12px;border-radius:999px;color:#b9cce1}
+.chip:hover{border-color:var(--mint);color:var(--mint)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px}
+.full{width:100%}
+
+.status{min-height:20px;margin:12px 0 0;color:var(--gold);font-size:13px;line-height:1.5}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(7,17,30,.5);min-width:0}
+.card h3{font:600 16px "Space Grotesk",sans-serif;margin:0 0 14px;color:var(--mint)}
+
+.calc-out{margin-top:14px;border-radius:12px;background:rgba(66,224,181,.07);border:1px solid rgba(66,224,181,.18);
+  padding:13px;font-size:13.5px;line-height:1.7;min-height:20px;display:none;overflow-wrap:anywhere}
+.calc-out.show{display:block}
+.calc-out.err{background:rgba(164,51,68,.14);border-color:rgba(255,124,135,.35);color:#ffc3c9}
+.calc-out .step{color:#b9cce1;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.calc-out .final{margin-top:8px;font:700 17px "Space Grotesk",sans-serif;color:var(--mint)}
+
+.answer-card{background:rgba(5,15,27,.55);border:1px solid var(--line);border-radius:16px;padding:20px;line-height:1.75;overflow-wrap:anywhere}
+.answer-card[dir="rtl"]{text-align:right;font-family:Arial,"Noto Naskh Arabic",sans-serif;line-height:2}
+.answer-card h1,.answer-card h2,.answer-card h3{color:#f3f8ff;line-height:1.4;margin:18px 0 8px}
+.answer-card h1{font-size:21px}.answer-card h2{font-size:18px}.answer-card h3{font-size:16px}
+.answer-card p,.answer-card li{color:#d1deed}
+.answer-card ul,.answer-card ol{padding-inline-start:24px}
+.answer-card code{background:#1a3049;padding:2px 6px;border-radius:5px;color:#8ff0d3}
+.answer-card table{border-collapse:collapse;width:100%;font-size:13px}
+.answer-card th,.answer-card td{border:1px solid var(--line);padding:8px;text-align:start}
+.answer-card .katex-display{overflow-x:auto;overflow-y:hidden;padding:6px 0}
+.answer-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 10px}
+.answer-label{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--mint);font-weight:700}
+.notice{padding:13px 15px;border-radius:12px;background:rgba(245,198,107,.1);border:1px solid rgba(245,198,107,.3);color:#f7dca0;line-height:1.6;font-size:14px}
+
+.question{background:rgba(7,17,30,.55);border:1px solid var(--line);padding:18px;border-radius:16px;margin:12px 0}
+.question h3{font-size:15px;line-height:1.6;margin:0 0 8px}
+.option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;margin:8px 0;background:#142840;
+  border:1px solid transparent;border-radius:10px;cursor:pointer;font-size:14px;line-height:1.5}
+.option input{width:auto;margin:4px 0 0;accent-color:var(--mint)}
+.option.correct{border-color:#25c996;background:rgba(22,125,93,.19)}
+.option.wrong{border-color:var(--danger);background:rgba(164,51,68,.17)}
+.explanation{color:#b9cce1;margin-top:10px;line-height:1.65;font-size:13.5px}
+#quizResult{display:none;margin-top:18px;padding:18px;border-radius:15px;background:rgba(66,224,181,.08);border:1px solid rgba(66,224,181,.2)}
+#score{font:700 24px "Space Grotesk",sans-serif;color:var(--mint)}
+#feedback{color:var(--muted);margin:6px 0 0}
+#quizArea{display:none}
+
+footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;color:#7086a2;font-size:12.5px;line-height:1.7}
+@media(max-width:560px){.row-ask{grid-template-columns:1fr}.panel{padding:18px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">ϟ</div>Volt<span>Sathi</span></div>
+  <div class="topbar-right"><span class="dot"></span>AI Circuit Study Agent</div>
+</header>
+
+<main class="shell">
+
+  <section class="hero">
+    <div class="eyebrow">✦ Electrical Engineering Study Assistant</div>
+    <h1>AI explains.<br><em>Tools calculate.</em></h1>
+    <p>Ask in English or Urdu. The AI tutor explains the concept, and deterministic calculators produce every number with steps, so you never get a wrong AI answer.</p>
+    <span class="principle">Router → Tutor → Calculators → Quiz</span>
+  </section>
+
+  <!-- 1. ASK VOLTSATHI -->
+  <section class="panel" id="askPanel">
+    <div class="panel-header">
+      <h2>1 · Ask VoltSathi</h2>
+      <p>The Router Agent reads your question and sends it to the Tutor, a Calculator or the Quiz.</p>
+    </div>
+
+    <div class="chips">
+      <button class="chip" type="button" data-q="What is a voltage divider?">What is a voltage divider?</button>
+      <button class="chip" type="button" data-q="Explain Ohm's law">Explain Ohm's law</button>
+      <button class="chip" type="button" data-q="Voltage divider: Vin 12 V, R1 = 1 kΩ, R2 = 2 kΩ">12 V, 1 kΩ, 2 kΩ → Vout</button>
+      <button class="chip" type="button" data-q="وولٹیج ڈیوائیڈر کیا ہے؟">وولٹیج ڈیوائیڈر کیا ہے؟</button>
+    </div>
+
+    <form id="askForm">
+      <div class="row-ask">
+        <div>
+          <label for="askInput">Your question</label>
+          <input id="askInput" type="text" placeholder="e.g. Explain RC time constant" required>
+        </div>
+        <div>
+          <label for="askLang">Language</label>
+          <select id="askLang">
+            <option value="Auto">Auto-detect</option>
+            <option value="English">English</option>
+            <option value="Urdu">اردو (Urdu)</option>
+          </select>
+        </div>
+      </div>
+      <button class="primary-btn full" id="askBtn" type="submit">Ask VoltSathi →</button>
+    </form>
+    <div id="askStatus" class="status" role="status"></div>
+    <div id="askOut"></div>
+  </section>
+
+  <!-- 2. CALCULATORS -->
+  <section class="panel">
+    <div class="panel-header">
+      <h2>2 · Calculator tools</h2>
+      <p>Pure formulas, no AI. Every result shows its steps. These work even if the AI is down.</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Ohm's Law + Power</h3>
+        <label for="ohmV">Voltage V (volts)</label>
+        <input id="ohmV" type="number" step="any" value="9" placeholder="leave blank to find">
+        <label for="ohmI">Current I</label>
+        <div class="row"><input id="ohmI" type="number" step="any" placeholder="leave blank to find">
+          <select id="ohmIu"><option value="1">A</option><option value="0.001">mA</option></select></div>
+        <label for="ohmR">Resistance R</label>
+        <div class="row"><input id="ohmR" type="number" step="any" value="330" placeholder="leave blank to find">
+          <select id="ohmRu"><option value="1">Ω</option><option value="1000">kΩ</option><option value="1000000">MΩ</option></select></div>
+        <p style="font-size:12px;color:var(--muted);margin:-4px 0 10px">Fill exactly two, leave one blank.</p>
+        <button class="primary-btn full" type="button" onclick="calcOhm()">Calculate</button>
+        <div class="calc-out" id="ohmOut"></div>
+      </div>
+
+      <div class="card">
+        <h3>Voltage Divider</h3>
+        <label for="divVin">Input Vin (volts)</label>
+        <input id="divVin" type="number" step="any" value="12">
+        <label for="divR1">R1</label>
+        <div class="row"><input id="divR1" type="number" step="any" value="1">
+          <select id="divR1u"><option value="1">Ω</option><option value="1000" selected>kΩ</option><option value="1000000">MΩ</option></select></div>
+        <label for="divR2">R2</label>
+        <div class="row"><input id="divR2" type="number" step="any" value="2">
+          <select id="divR2u"><option value="1">Ω</option><option value="1000" selected>kΩ</option><option value="1000000">MΩ</option></select></div>
+        <button class="primary-btn full" type="button" onclick="calcDivider()">Calculate</button>
+        <div class="calc-out" id="divOut"></div>
+      </div>
+
+      <div class="card">
+        <h3>Series / Parallel Resistance</h3>
+        <label for="spList">Resistors (comma separated)</label>
+        <input id="spList" type="text" value="6, 3" placeholder="e.g. 100, 220, 330">
+        <label for="spU">Unit</label>
+        <select id="spU"><option value="1">Ω</option><option value="1000">kΩ</option><option value="1000000">MΩ</option></select>
+        <label for="spMode">Connection</label>
+        <select id="spMode"><option value="parallel">Parallel</option><option value="series">Series</option></select>
+        <button class="primary-btn full" type="button" onclick="calcResistance()">Calculate</button>
+        <div class="calc-out" id="spOut"></div>
+      </div>
+
+      <div class="card">
+        <h3>RC Time Constant</h3>
+        <label for="rcR">R</label>
+        <div class="row"><input id="rcR" type="number" step="any" value="10">
+          <select id="rcRu"><option value="1">Ω</option><option value="1000" selected>kΩ</option><option value="1000000">MΩ</option></select></div>
+        <label for="rcC">C</label>
+        <div class="row"><input id="rcC" type="number" step="any" value="100">
+          <select id="rcCu"><option value="1">F</option><option value="0.001">mF</option><option value="0.000001" selected>µF</option><option value="0.000000001">nF</option><option value="0.000000000001">pF</option></select></div>
+        <button class="primary-btn full" type="button" onclick="calcRC()">Calculate</button>
+        <div class="calc-out" id="rcOut"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. QUIZ -->
+  <section class="panel">
+    <div class="panel-header">
+      <h2>3 · Quiz Agent</h2>
+      <p>Check your understanding with conceptual questions.</p>
+    </div>
+    <form id="quizForm">
+      <div class="row-ask">
+        <div>
+          <label for="topic">Quiz topic</label>
+          <input id="topic" value="Voltage Divider" required>
+        </div>
+        <div>
+          <label for="number">Questions</label>
+          <select id="number">
+            <option value="2">2 · Quick</option>
+            <option value="5" selected>5 · Standard</option>
+            <option value="10">10 · Full</option>
+          </select>
+        </div>
+      </div>
+      <button class="primary-btn full" id="generateBtn" type="submit">Generate Quiz →</button>
+    </form>
+    <div id="quizStatus" class="status" role="status"></div>
+
+    <div id="quizArea">
+      <h3 id="quizTitle" style="font:600 19px 'Space Grotesk',sans-serif;margin:18px 0 6px"></h3>
+      <div id="questions"></div>
+      <button class="primary-btn" id="submitBtn" type="button">Submit answers</button>
+      <div id="quizResult"><div id="score"></div><p id="feedback"></p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  VoltSathi · PakAngels Cohort 12 Mid Hackathon<br>
+  Team: Mushahid Ullah · Muhammad Bilal Ahmad · Taha Naeem · Rubella Saqib
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function esc(v){
+  return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+}
+
+// POST helper: always returns parsed JSON or throws a readable error
+async function api(path, body){
+  let res;
+  try {
+    res = await fetch(path, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  } catch {
+    throw new Error("Cannot reach the VoltSathi server. Please check the connection.");
+  }
+  let data;
+  try { data = await res.json(); }
+  catch { throw new Error("Server sent an unexpected response (" + res.status + ").");}
+  if (!res.ok || !data.success) throw new Error(data.message || "Request failed.");
+  return data;
+}
+
+// ---------- unit helpers (deterministic) ----------
+function readNum(id){
+  const v = $(id).value.trim();
+  return v === "" ? undefined : Number(v);
+}
+function toBase(valueId, unitId){
+  const v = readNum(valueId);
+  if (v === undefined) return undefined;
+  return Number((v * Number($(unitId).value)).toPrecision(12));
+}
+
+// ---------- calculator output ----------
+function renderCalc(result){
+  const steps = (result.steps || []).map(s => `<div class="step">${esc(s)}</div>`).join("");
+  return steps + (result.answer ? `<div class="final">${esc(result.answer)}</div>` : "");
+}
+function showCalc(outId, html, isErr){
+  const el = $(outId);
+  el.className = "calc-out show" + (isErr ? " err" : "");
+  el.innerHTML = html;
+}
+async function runCalc(outId, path, body){
+  showCalc(outId, "Calculating…", false);
+  try {
+    const data = await api(path, body);
+    showCalc(outId, renderCalc(data.result), false);
+  } catch (e) {
+    showCalc(outId, esc(e.message), true);
+  }
+}
+
+function calcOhm(){
+  runCalc("ohmOut", "/api/calculate/ohms-law", {
+    voltage: readNum("ohmV"),
+    current: toBase("ohmI", "ohmIu"),
+    resistance: toBase("ohmR", "ohmRu")
+  });
+}
+function calcDivider(){
+  runCalc("divOut", "/api/calculate/voltage-divider", {
+    inputVoltage: readNum("divVin"),
+    r1: toBase("divR1", "divR1u"),
+    r2: toBase("divR2", "divR2u")
+  });
+}
+function calcResistance(){
+  const unit = Number($("spU").value);
+  const list = $("spList").value.split(/[,\s]+/).filter(Boolean)
+    .map(x => Number((Number(x) * unit).toPrecision(12)));
+  runCalc("spOut", "/api/calculate/resistance", {resistors: list, connection: $("spMode").value});
+}
+function calcRC(){
+  runCalc("rcOut", "/api/calculate/rc-time-constant", {
+    resistance: toBase("rcR", "rcRu"),
+    capacitance: toBase("rcC", "rcCu")
+  });
+}
+
+// ---------- Ask VoltSathi (router) ----------
+document.querySelectorAll(".chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    $("askInput").value = btn.dataset.q;
+    $("askForm").requestSubmit();
+  });
+});
+
+function renderTutor(answer, language){
+  const raw = String(answer || "");
+  const html = window.marked
+    ? marked.parse(raw, {breaks:true, gfm:true})
+    : `<p>${esc(raw).replace(/\n/g, "<br>")}</p>`;
+  const isUrdu = language === "Urdu" || /[\u0600-\u06FF]/.test(raw.slice(0, 80));
+
+  $("askOut").innerHTML = `
+    <div class="answer-tools">
+      <span class="answer-label">Tutor Agent</span>
+      <button type="button" class="secondary-btn" id="copyBtn">Copy answer</button>
+    </div>
+    <article class="answer-card" id="answerCard"></article>`;
+
+  const card = $("answerCard");
+  card.innerHTML = window.DOMPurify ? DOMPurify.sanitize(html) : html;
+  card.setAttribute("dir", isUrdu ? "rtl" : "ltr");
+
+  if (window.renderMathInElement) {
+    renderMathInElement(card, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false}
+      ],
+      throwOnError:false
+    });
+  }
+
+  $("copyBtn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(raw); $("copyBtn").textContent = "Copied"; }
+    catch { $("copyBtn").textContent = "Copy unavailable"; }
+  });
+}
+
+$("askForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const question = $("askInput").value.trim();
+  if (!question) return;
+
+  $("askBtn").disabled = true;
+  $("askStatus").textContent = "VoltSathi is working on it…";
+  $("askOut").innerHTML = "";
+
+  try {
+    const data = await api("/api/router", {question, language: $("askLang").value});
+
+    if (data.agent === "Tutor") {
+      renderTutor(data.result?.answer, data.result?.language);
+      $("askStatus").textContent = "Answered by the Tutor Agent.";
+
+    } else if (data.agent === "Calculator") {
+      if (data.needsInput) {
+        const missing = (data.missingInputs || []).join(", ");
+        $("askOut").innerHTML = `<div class="notice">${esc(data.message || "More values are needed.")}
+          ${missing ? `<br><b>Missing:</b> ${esc(missing)}` : ""}<br>You can also use the calculator cards below.</div>`;
+        $("askStatus").textContent = "";
+      } else {
+        $("askOut").innerHTML = `
+          <div class="answer-tools"><span class="answer-label">Calculator Agent · ${esc(data.calculator)}</span></div>
+          <div class="calc-out show">${renderCalc(data.result)}</div>`;
+        $("askStatus").textContent = "Calculated by a deterministic tool, not by AI.";
+      }
+
+    } else if (data.agent === "Quiz") {
+      loadQuiz(data.result, "Basic Electrical Circuits");
+      $("askStatus").textContent = "Your quiz is ready in section 3.";
+      $("quizArea").scrollIntoView({behavior:"smooth", block:"start"});
+
+    } else {
+      $("askStatus").textContent = "Done.";
+    }
+  } catch (err) {
+    $("askOut").innerHTML = `<div class="notice">${esc(err.message)}</div>`;
+    $("askStatus").textContent = "";
+  } finally {
+    $("askBtn").disabled = false;
+  }
+});
+
+// ---------- Quiz ----------
+let quizQuestions = [];
+let submitted = false;
+
+function loadQuiz(result, fallbackTopic){
+  if (!result || !Array.isArray(result.questions) || !result.questions.length) {
+    throw new Error("The quiz response did not contain valid questions.");
+  }
+  quizQuestions = result.questions;
+  submitted = false;
+
+  $("quizTitle").textContent = "Quiz: " + (result.topic || fallbackTopic) +
+    (result.fallback ? " (practice set)" : "");
+
+  $("questions").innerHTML = quizQuestions.map((q, i) => `
+    <div class="question">
+      <h3>${i + 1}. ${esc(q.question)}</h3>
+      ${Object.entries(q.options || {}).map(([k, v]) => `
+        <label class="option" id="opt-${i}-${esc(k)}">
+          <input type="radio" name="ans-${i}" value="${esc(k)}">
+          <span><strong>${esc(k)}.</strong> ${esc(v)}</span>
+        </label>`).join("")}
+      <div class="explanation" id="exp-${i}" style="display:none"></div>
+    </div>`).join("");
+
+  $("quizResult").style.display = "none";
+  $("submitBtn").disabled = false;
+  $("quizArea").style.display = "block";
+}
+
+$("quizForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const topic = $("topic").value.trim();
+  if (!topic) { $("quizStatus").textContent = "Please enter a topic."; return; }
+
+  $("generateBtn").disabled = true;
+  $("quizStatus").textContent = "Creating your practice session…";
+  $("quizArea").style.display = "none";
+
+  try {
+    const data = await api("/api/quiz", {topic, numberOfQuestions: Number($("number").value)});
+    loadQuiz(data.result, topic);
+    $("quizStatus").textContent = data.result.fallback
+      ? "AI was busy, so here is a verified practice set."
+      : "Your quiz is ready.";
+    $("quizArea").scrollIntoView({behavior:"smooth", block:"start"});
+  } catch (err) {
+    $("quizStatus").textContent = "Error: " + err.message;
+  } finally {
+    $("generateBtn").disabled = false;
+  }
+});
+
+$("submitBtn").addEventListener("click", () => {
+  if (submitted) return;
+
+  const unanswered = quizQuestions.some((q, i) => !document.querySelector(`input[name="ans-${i}"]:checked`));
+  if (unanswered) { $("quizStatus").textContent = "Please answer every question before submitting."; return; }
+
+  submitted = true;
+  let score = 0;
+
+  quizQuestions.forEach((q, i) => {
+    const selected = document.querySelector(`input[name="ans-${i}"]:checked`).value.toUpperCase();
+    const correct = String(q.correctAnswer).trim().toUpperCase();
+    const ok = selected === correct;
+    if (ok) score++;
+
+    $(`opt-${i}-${correct}`)?.classList.add("correct");
+    if (!ok) $(`opt-${i}-${selected}`)?.classList.add("wrong");
+    document.querySelectorAll(`input[name="ans-${i}"]`).forEach(inp => inp.disabled = true);
+
+    const exp = $(`exp-${i}`);
+    exp.style.display = "block";
+    exp.textContent = (ok ? "Correct. " : "Not quite. Correct answer: " + correct + ". ") + (q.explanation || "");
+  });
+
+  const total = quizQuestions.length;
+  $("score").textContent = `Your score: ${score} / ${total}`;
+  $("feedback").textContent = score === total
+    ? "Excellent work! You got every answer right. 🎉"
+    : score >= total / 2
+      ? "Good effort. Review the explanations and keep practising."
+      : "Keep learning. Review the explanations and try another quiz.";
+  $("quizResult").style.display = "block";
+  $("submitBtn").disabled = true;
+  $("quizStatus").textContent = "Practice session completed.";
+});
+
+// verified demo results on load (calculators need the server running)
+window.addEventListener("load", () => { calcOhm(); calcDivider(); calcResistance(); calcRC(); });
+</script>
+</body>
+</html>

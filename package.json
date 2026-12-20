@@ -1,0 +1,27 @@
+
+{
+  "name": "voltsathi",
+  "version": "1.0.0",
+  "description": "VoltSathi AI Electrical Engineering Study Assistant",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "echo \"No tests configured yet\""
+  },
+  "keywords": [
+    "electrical-engineering",
+    "ai",
+    "calculator",
+    "education"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "groq-sdk": "^1.6.0"
+  }
+}
